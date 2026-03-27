@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abba Shapiro — Strategic Creativity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f5f0e8;
+      --cream-dark: #ede7d9;
+      --ink: #1a1612;
+      --ink-mid: #3d3530;
+      --terracotta: #c4673a;
+      --terracotta-light: #d4845a;
+      --warm-gray: #8a7f74;
+      --rule: #c8bfb0;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --mono: 'DM Mono', 'Courier New', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--serif);
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 3rem;
+      mix-blend-mode: multiply;
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+      opacity: 0.9;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+      opacity: 0.85;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover { opacity: 1; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 3rem 5rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('photos/hero.jpg');
+      background-size: cover;
+      background-position: center 30%;
+      transform: scale(1.05);
+      transition: transform 8s ease-out;
+    }
+
+    .hero-bg.loaded { transform: scale(1); }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(26,22,18,0.15) 0%,
+        rgba(26,22,18,0.1) 40%,
+        rgba(26,22,18,0.65) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.75;
+      margin-bottom: 1rem;
+      transform: translateY(20px);
+      opacity: 0;
+      animation: fadeUp 0.9s 0.3s ease forwards;
+    }
+
+    .hero-headline {
+      font-size: clamp(3.5rem, 7vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--cream);
+      letter-spacing: -0.01em;
+      transform: translateY(30px);
+      opacity: 0;
+      animation: fadeUp 1s 0.5s ease forwards;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--terracotta-light);
+    }
+
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--cream);
+      opacity: 0;
+      animation: fadeUp 1s 0.8s ease forwards;
+      line-height: 1.8;
+    }
+
+    .hero-sub span { opacity: 0.7; }
+
+    /* ── SCROLL INDICATOR ── */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      right: 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeIn 1s 1.5s forwards;
+      cursor: pointer;
+    }
+
+    .scroll-hint span {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.6;
+      writing-mode: vertical-rl;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: var(--cream);
+      opacity: 0.4;
+      transform-origin: top;
+      animation: scrollPulse 2s 2s infinite;
+    }
+
+    /* ── SERVICES ── */
+    .services {
+      background: var(--cream);
+      padding: 7rem 3rem;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      max-width: 520px;
+      margin-bottom: 4rem;
+    }
+
+    .section-title em { font-style: italic; }
+
+    .services-rule {
+      width: 100%;
+      height: 1px;
+      background: var(--rule);
+      margin-bottom: 4rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .service-item {
+      padding: 2.5rem 3rem 2.5rem 0;
+      border-right: 1px solid var(--rule);
+      padding-right: 3rem;
+    }
+
+    .service-item:last-child { border-right: none; }
+    .service-item:not(:first-child) { padding-left: 3rem; padding-right: 3rem; }
+    .service-item:last-child { padding-right: 0; }
+
+    .service-num {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--terracotta);
+      margin-bottom: 1.25rem;
+    }
+
+    .service-title {
+      font-size: 1.5rem;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .service-title em { font-style: italic; color: var(--terracotta); }
+
+    .service-desc {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--ink-mid);
+      font-weight: 300;
+    }
+
+    .service-clients {
+      margin-top: 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: var(--warm-gray);
+      line-height: 1.8;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      position: relative;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      padding: 7rem 3rem;
+      overflow: hidden;
+    }
+
+    .about-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('photos/about.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .about-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(26,22,18,0.88) 0%,
+        rgba(26,22,18,0.88) 55%,
+        rgba(26,22,18,0.4) 100%
+      );
+    }
+
+    .about-content {
+      position: relative;
+      z-index: 2;
+      max-width: 580px;
+    }
+
+    .about .section-label { color: var(--terracotta-light); }
+
+    .about-headline {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 2rem;
+    }
+
+    .about-headline em { font-style: italic; color: var(--terracotta-light); }
+
+    .about-text {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: rgba(245,240,232,0.8);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-credentials {
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(245,240,232,0.2);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .credential-item {}
+
+    .credential-num {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--terracotta-light);
+      margin-bottom: 0.3rem;
+    }
+
+    .credential-label {
+      font-size: 0.9rem;
+      color: rgba(245,240,232,0.7);
+      font-weight: 300;
+      line-height: 1.4;
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      position: relative;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      padding: 7rem 3rem;
+      overflow: hidden;
+    }
+
+    .contact-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('photos/contact_bg.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .contact-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26,22,18,0.82);
+    }
+
+    .contact-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+    }
+
+    .contact .section-label { color: var(--terracotta-light); }
+
+    .contact-headline {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-headline em { font-style: italic; color: var(--terracotta-light); }
+
+    .contact-text {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: rgba(245,240,232,0.75);
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+    }
+
+    .contact-link-label {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terracotta-light);
+      min-width: 80px;
+    }
+
+    .contact-link-value {
+      font-size: 1.1rem;
+      color: var(--cream);
+      font-weight: 300;
+      transition: color 0.2s;
+    }
+
+    .contact-link:hover .contact-link-value { color: var(--terracotta-light); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      padding: 2.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      color: var(--warm-gray);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-links a {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      color: var(--warm-gray);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--cream); }
+
+    /* ── REVEAL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.35s; }
+
+    /* ── KEYFRAMES ── */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(1); opacity: 0.4; }
+      50% { transform: scaleY(0.5); opacity: 0.15; }
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 0 1.5rem 4rem; }
+      .services, .about, .contact { padding: 5rem 1.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-item { border-right: none; border-bottom: 1px solid var(--rule); padding: 2rem 0 !important; }
+      .service-item:last-child { border-bottom: none; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+      .about-credentials { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Abba Shapiro</a>
+    <ul class="nav-links">
+      <li><a href="#services">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Reinventing the Box</p>
+      <h1 class="hero-headline">Strategic<br><em>Creativity</em></h1>
+      <p class="hero-sub">
+        Producer · Editor · Educator<br>
+        <span>Adobe Master Trainer &nbsp;·&nbsp; 30 Years &nbsp;·&nbsp; Global Stages</span>
+      </p>
+    </div>
+    <div class="scroll-hint" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <p class="section-label reveal">What I Do</p>
+    <h2 class="section-title reveal reveal-delay-1">Three decades of<br><em>telling stories</em> that matter</h2>
+    <div class="services-rule reveal reveal-delay-2"></div>
+
+    <div class="services-grid">
+      <div class="service-item reveal">
+        <p class="service-num">01</p>
+        <h3 class="service-title">Production<br>& <em>Direction</em></h3>
+        <p class="service-desc">Award-winning video production for broadcast, streaming, and branded content. From concept to delivery — with a distinct editorial eye and relentless attention to craft.</p>
+        <p class="service-clients">USA Today · NASA · CNN · AP<br>NASCAR · Showtime · Discovery</p>
+      </div>
+      <div class="service-item reveal reveal-delay-1">
+        <p class="service-num">02</p>
+        <h3 class="service-title">Training &<br><em>Education</em></h3>
+        <p class="service-desc">Master-level instruction in Adobe Premiere Pro and the craft of post-production. Author of industry-standard training used by professionals worldwide.</p>
+        <p class="service-clients">Adobe MAX · NAB Show · IBC<br>Lynda.com · RippleTraining.com</p>
+      </div>
+      <div class="service-item reveal reveal-delay-2">
+        <p class="service-num">03</p>
+        <h3 class="service-title">Keynote &<br><em>Consulting</em></h3>
+        <p class="service-desc">Engaging presentations on creative workflow, technology adoption, and the intersection of storytelling and innovation — for conferences, studios, and organizations.</p>
+        <p class="service-clients">Macworld · PhotoshopWorld<br>InterBEE · MLB · Univision</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-bg"></div>
+    <div class="about-overlay"></div>
+    <div class="about-content">
+      <p class="section-label reveal">About</p>
+      <h2 class="about-headline reveal reveal-delay-1">I make the<br><em>complex</em> look effortless</h2>
+      <p class="about-text reveal reveal-delay-2">
+        For thirty years I've been at the intersection of storytelling, technology, and teaching — producing content for the world's most demanding clients, and then going on stage to show others how it's done.
+      </p>
+      <p class="about-text reveal reveal-delay-3">
+        As an Adobe Master Trainer, I've trained thousands of editors and producers at conferences and studios across the globe. The work is always technical. The goal is always human.
+      </p>
+      <div class="about-credentials reveal reveal-delay-3">
+        <div class="credential-item">
+          <p class="credential-num">30+</p>
+          <p class="credential-label">Years in professional video production</p>
+        </div>
+        <div class="credential-item">
+          <p class="credential-num">Global</p>
+          <p class="credential-label">Speaker at NAB, Adobe MAX, IBC, InterBEE</p>
+        </div>
+        <div class="credential-item">
+          <p class="credential-num">Author</p>
+          <p class="credential-label">Adobe Premiere Pro Essential Training, Lynda.com</p>
+        </div>
+        <div class="credential-item">
+          <p class="credential-num">Master</p>
+          <p class="credential-label">Adobe Certified Trainer, Premiere Pro</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-bg"></div>
+    <div class="contact-overlay"></div>
+    <div class="contact-content">
+      <p class="section-label reveal">Get In Touch</p>
+      <h2 class="contact-headline reveal reveal-delay-1">Let's make<br>something <em>memorable</em></h2>
+      <p class="contact-text reveal reveal-delay-2">
+        Whether you're looking for a collaborator on your next production, a trainer for your team, or a speaker who can hold a room — I'd love to hear from you.
+      </p>
+      <div class="contact-links reveal reveal-delay-3">
+        <a href="mailto:abba@shapirovideo.com" class="contact-link">
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-value">abba@shapirovideo.com</span>
+        </a>
+        <a href="https://www.linkedin.com/in/abbashapiro/" target="_blank" rel="noopener" class="contact-link">
+          <span class="contact-link-label">LinkedIn</span>
+          <span class="contact-link-value">linkedin.com/in/abbashapiro</span>
+        </a>
+        <a href="https://www.shapirovideo.com" target="_blank" rel="noopener" class="contact-link">
+          <span class="contact-link-label">Video Work</span>
+          <span class="contact-link-value">shapirovideo.com</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-copy">© 2026 Abba Shapiro. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/abbashapiro/" target="_blank">LinkedIn</a>
+      <a href="https://www.shapirovideo.com" target="_blank">Video Work</a>
+      <a href="mailto:abba@shapirovideo.com">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    // Hero bg parallax trigger
+    window.addEventListener('load', () => {
+      document.getElementById('heroBg').classList.add('loaded');
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
